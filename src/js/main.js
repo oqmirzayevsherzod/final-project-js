@@ -1,5 +1,11 @@
 ﻿import { fetchJson } from "./api.js";
 import { showError } from "./ui.js";
+import {
+    filterArtworks,
+    sortArtworks,
+    getPageCount,
+    getPageItems,
+} from "./artworks.js";
 
 const DATA_URL = "data/artworks.json";
 const PAGE_SIZE = 10;
@@ -47,33 +53,6 @@ function renderArtworks(artworks, list) {
     });
 }
 
-// Filters by search text and medium, then sorts. Returns a new array.
-function getVisibleArtworks() {
-    const search = state.searchText.trim().toLowerCase();
-
-    const result = state.artworks.filter((artwork) => {
-        const matchesSearch = artwork.title.toLowerCase().includes(search);
-        const matchesMedium = state.medium === "all" || artwork.medium === state.medium;
-        return matchesSearch && matchesMedium;
-    });
-
-    if (state.sortBy === "price-asc") {
-        result.sort((a, b) => a.price - b.price);
-    } else if (state.sortBy === "price-desc") {
-        result.sort((a, b) => b.price - a.price);
-    } else if (state.sortBy === "title-asc") {
-        result.sort((a, b) => a.title.localeCompare(b.title));
-    }
-
-    return result;
-}
-
-// Returns only the artworks that belong to the current page
-function getPageItems(visible) {
-    const start = (state.currentPage - 1) * PAGE_SIZE;
-    return visible.slice(start, start + PAGE_SIZE);
-}
-
 // Adds one option per unique medium to the filter dropdown
 function populateMediumFilter(artworks, select) {
     const mediums = [...new Set(artworks.map((artwork) => artwork.medium))].sort();
@@ -95,15 +74,16 @@ function updatePagination(elements, totalPages) {
 
 // Recalculates the visible list and updates the whole page
 function refresh(elements) {
-    const visible = getVisibleArtworks();
-    const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+    const filtered = filterArtworks(state.artworks, state.searchText, state.medium);
+    const visible = sortArtworks(filtered, state.sortBy);
+    const totalPages = getPageCount(visible.length, PAGE_SIZE);
 
     // Keep the current page inside the valid range (for example, after a filter)
     if (state.currentPage > totalPages) {
         state.currentPage = totalPages;
     }
 
-    const pageItems = getPageItems(visible);
+    const pageItems = getPageItems(visible, state.currentPage, PAGE_SIZE);
     renderArtworks(pageItems, elements.list);
     updatePagination(elements, totalPages);
 
