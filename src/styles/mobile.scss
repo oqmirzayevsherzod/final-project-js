@@ -1,6 +1,6 @@
 ﻿// Mobile-only styles (screens up to 768px wide)
 @mixin mobile {
-  @media (max-width: 768px) {
+  @media (width <= 768px) {
     @content;
   }
 }

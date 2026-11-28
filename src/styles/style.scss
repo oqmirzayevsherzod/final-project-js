@@ -1,9 +1,9 @@
 ﻿// Variables
-$primary-color: #222222;
+$primary-color: #222;
 $accent-color: #c0392b;
-$text-color: #333333;
+$text-color: #333;
 $background-color: #f5f5f5;
-$font-stack: Arial, Helvetica, sans-serif;
+$font-stack: arial, helvetica, sans-serif;
 
 // Mixin
 @mixin flex-center($direction: row) {
@@ -15,7 +15,7 @@ $font-stack: Arial, Helvetica, sans-serif;
 
 // Placeholder for reuse with @extend
 %card {
-  background-color: #ffffff;
+  background-color: #fff;
   padding: 20px;
   border-radius: 4px;
 }
@@ -31,11 +31,12 @@ body {
 // Block: header
 .header {
   background-color: $primary-color;
-  color: #ffffff;
+  color: #fff;
 
   // Element: navigation list
   &__nav-list {
     @include flex-center;
+
     list-style: none;
     margin: 0;
     padding: 16px;
@@ -44,7 +45,7 @@ body {
 
   // Element: navigation link
   &__nav-link {
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
     font-weight: bold;
 
@@ -78,8 +79,9 @@ body {
 // Block: footer
 .footer {
   @include flex-center;
+
   background-color: $primary-color;
-  color: #ffffff;
+  color: #fff;
   padding: 16px;
   margin-top: 24px;
 }
@@ -105,7 +107,7 @@ body {
 .header__submenu-link {
   display: block;
   padding: 8px 16px;
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
 
   &:hover {
@@ -128,9 +130,10 @@ body {
 
 .slider__slide {
   @include flex-center;
+
   position: absolute;
   inset: 0;
-  color: #ffffff;
+  color: #fff;
   font-size: 2rem;
   font-weight: bold;
   opacity: 0;
@@ -176,7 +179,7 @@ body {
 .breadcrumbs__item + .breadcrumbs__item::before {
   content: "/";
   margin-right: 8px;
-  color: #888888;
+  color: #888;
 }
 
 .breadcrumbs__link {
@@ -275,13 +278,13 @@ body {
     width: 100%;
     padding: 8px;
     font-size: 1rem;
-    border: 1px solid #cccccc;
+    border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
   }
 
   &__count {
-    color: #666666;
+    color: #666;
   }
 }
 
@@ -299,7 +302,7 @@ body {
     border: 0;
     border-radius: 4px;
     background-color: $primary-color;
-    color: #ffffff;
+    color: #fff;
     font-size: 1rem;
     cursor: pointer;
 
@@ -308,7 +311,7 @@ body {
     }
 
     &:disabled {
-      background-color: #aaaaaa;
+      background-color: #aaa;
       cursor: not-allowed;
     }
   }
@@ -338,7 +341,7 @@ body {
     width: 100%;
     padding: 8px;
     font-size: 1rem;
-    border: 1px solid #cccccc;
+    border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
   }
@@ -368,7 +371,7 @@ body {
     margin: 0;
     overflow: hidden;
     border-radius: 4px;
-    background-color: #dddddd;
+    background-color: #ddd;
   }
 
   &__image {
@@ -384,8 +387,8 @@ body {
     left: 0;
     right: 0;
     padding: 8px;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #ffffff;
+    background-color: rgb(0 0 0 / 60%);
+    color: #fff;
     font-size: 0.9rem;
   }
 
@@ -393,7 +396,7 @@ body {
   &--fit {
     .gallery__image {
       object-fit: contain;
-      background-color: #222222;
+      background-color: #222;
     }
   }
 }
