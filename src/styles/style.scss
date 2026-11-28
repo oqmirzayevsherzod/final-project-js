@@ -121,7 +121,7 @@ body {
   display: block;
 }
 
-// Slider (CSS-only, cycles every 15 seconds)
+// Slider (images, cycles every 15 seconds)
 .slider {
   position: relative;
   height: 320px;
@@ -129,29 +129,39 @@ body {
 }
 
 .slider__slide {
-  @include flex-center;
-
   position: absolute;
   inset: 0;
-  color: #fff;
-  font-size: 2rem;
-  font-weight: bold;
+  margin: 0;
   opacity: 0;
   animation: slider-fade 15s infinite;
 
-  &--1 {
-    background: linear-gradient(135deg, #34495e, #2c3e50);
-  }
-
   &--2 {
-    background: linear-gradient(135deg, #8e44ad, #6c3483);
     animation-delay: 5s;
   }
 
   &--3 {
-    background: linear-gradient(135deg, #16a085, #117864);
     animation-delay: 10s;
   }
+}
+
+.slider__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 16px 24px;
+  background-color: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
 @keyframes slider-fade {
