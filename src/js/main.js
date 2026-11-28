@@ -1,13 +1,15 @@
 ﻿import { fetchJson } from "./api.js";
 
 const DATA_URL = "data/artworks.json";
+const PAGE_SIZE = 10;
 
-// The app state: all data plus the current filter and sort settings
+// The app state: all data plus the current filter, sort and page settings
 const state = {
     artworks: [],
     searchText: "",
     medium: "all",
     sortBy: "default",
+    currentPage: 1,
 };
 
 // Creates one card element for one artwork
@@ -65,6 +67,12 @@ function getVisibleArtworks() {
     return result;
 }
 
+// Returns only the artworks that belong to the current page
+function getPageItems(visible) {
+    const start = (state.currentPage - 1) * PAGE_SIZE;
+    return visible.slice(start, start + PAGE_SIZE);
+}
+
 // Adds one option per unique medium to the filter dropdown
 function populateMediumFilter(artworks, select) {
     const mediums = [...new Set(artworks.map((artwork) => artwork.medium))].sort();
@@ -77,11 +85,30 @@ function populateMediumFilter(artworks, select) {
     });
 }
 
-// Recalculates the visible list and updates the page
+// Updates the page label and enables or disables the buttons
+function updatePagination(elements, totalPages) {
+    elements.pageInfo.textContent = `Page ${state.currentPage} of ${totalPages}`;
+    elements.prevButton.disabled = state.currentPage <= 1;
+    elements.nextButton.disabled = state.currentPage >= totalPages;
+}
+
+// Recalculates the visible list and updates the whole page
 function refresh(elements) {
     const visible = getVisibleArtworks();
-    renderArtworks(visible, elements.list);
-    elements.count.textContent = `Showing ${visible.length} of ${state.artworks.length} works`;
+    const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+
+    // Keep the current page inside the valid range (for example, after a filter)
+    if (state.currentPage > totalPages) {
+        state.currentPage = totalPages;
+    }
+
+    const pageItems = getPageItems(visible);
+    renderArtworks(pageItems, elements.list);
+    updatePagination(elements, totalPages);
+
+    const from = visible.length === 0 ? 0 : (state.currentPage - 1) * PAGE_SIZE + 1;
+    const to = (state.currentPage - 1) * PAGE_SIZE + pageItems.length;
+    elements.count.textContent = `Showing ${from}-${to} of ${visible.length} works`;
 }
 
 // Connects the controls to the state and loads the data
@@ -93,6 +120,9 @@ async function init() {
         mediumFilter: document.querySelector(".works__medium-filter"),
         sort: document.querySelector(".works__sort"),
         count: document.querySelector(".works__count"),
+        prevButton: document.querySelector(".pagination__button--prev"),
+        nextButton: document.querySelector(".pagination__button--next"),
+        pageInfo: document.querySelector(".pagination__info"),
     };
 
     try {
@@ -105,19 +135,32 @@ async function init() {
 
     populateMediumFilter(state.artworks, elements.mediumFilter);
 
-    // "input" fires on every keystroke, "change" fires when a dropdown value changes
+    // When the search, filter or sort changes, go back to page 1
     elements.search.addEventListener("input", (event) => {
         state.searchText = event.target.value;
+        state.currentPage = 1;
         refresh(elements);
     });
 
     elements.mediumFilter.addEventListener("change", (event) => {
         state.medium = event.target.value;
+        state.currentPage = 1;
         refresh(elements);
     });
 
     elements.sort.addEventListener("change", (event) => {
         state.sortBy = event.target.value;
+        state.currentPage = 1;
+        refresh(elements);
+    });
+
+    elements.prevButton.addEventListener("click", () => {
+        state.currentPage -= 1;
+        refresh(elements);
+    });
+
+    elements.nextButton.addEventListener("click", () => {
+        state.currentPage += 1;
         refresh(elements);
     });
 

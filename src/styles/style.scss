@@ -284,3 +284,36 @@ body {
     color: #666666;
   }
 }
+
+// Pagination
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+
+  &__button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 4px;
+    background-color: $primary-color;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: $accent-color;
+    }
+
+    &:disabled {
+      background-color: #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+
+  &__info {
+    font-weight: bold;
+  }
+}

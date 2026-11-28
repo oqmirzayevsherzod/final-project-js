@@ -234,3 +234,31 @@ body {
 .works__count {
   color: #666666;
 }
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.pagination__button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #222222;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pagination__button:hover:not(:disabled) {
+  background-color: #c0392b;
+}
+.pagination__button:disabled {
+  background-color: #aaaaaa;
+  cursor: not-allowed;
+}
+.pagination__info {
+  font-weight: bold;
+}
