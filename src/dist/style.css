@@ -338,3 +338,14 @@ body {
   object-fit: contain;
   background-color: #222;
 }
+
+.header__nav-item + .header__nav-item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 1px;
+  height: 1em;
+  background-color: #fff;
+  transform: translateY(-50%);
+}

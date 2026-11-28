@@ -17,3 +17,10 @@
     padding: 12px;
   }
 }
+
+// Hide the menu separators on small screens (menu is stacked)
+@include mobile {
+  .header__nav-item + .header__nav-item::before {
+    display: none;
+  }
+}
