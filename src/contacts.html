@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts - Artist Portfolio</title>
+    <link rel="stylesheet" href="dist/style.css">
+    <link rel="stylesheet" href="dist/mobile.css">
+</head>
+<body>
+<header class="header">
+    <nav>
+        <ul class="header__nav-list">
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="index.html">Home</a>
+            </li>
+            <li class="header__nav-item header__nav-item--has-submenu">
+                <a class="header__nav-link" href="index.html">Works</a>
+                <ul class="header__submenu">
+                    <li><a class="header__submenu-link" href="index.html">Paintings</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Photography</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Design</a></li>
+                </ul>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link header__nav-link--active" href="contacts.html">Contact</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+            <li class="breadcrumbs__item"><span>Contact</span></li>
+        </ol>
+    </nav>
+
+    <article class="main__card contacts">
+        <h1 class="main__title">Contact Me</h1>
+        <p class="contacts__info">Email: artist@example.com</p>
+        <p class="contacts__info">Phone: +998 90 123 45 67</p>
+        <p class="contacts__info">Studio: Tashkent, Uzbekistan</p>
+
+        <div class="contacts__map">
+            <iframe
+                    title="Studio location map"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=69.2597%2C41.2911%2C69.2997%2C41.3311&layer=mapnik&marker=41.3111%2C69.2797"
+                    loading="lazy">
+            </iframe>
+        </div>
+    </article>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Artist Portfolio</p>
+</footer>
+</body>
+</html>
