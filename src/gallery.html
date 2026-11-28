@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Artist Portfolio</title>
+    <link rel="stylesheet" href="dist/style.css">
+    <link rel="stylesheet" href="dist/mobile.css">
+</head>
+<body>
+<header class="header">
+    <nav>
+        <ul class="header__nav-list">
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="index.html">Home</a>
+            </li>
+            <li class="header__nav-item header__nav-item--has-submenu">
+                <a class="header__nav-link" href="index.html">Works</a>
+                <ul class="header__submenu">
+                    <li><a class="header__submenu-link" href="index.html">Paintings</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Photography</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Design</a></li>
+                </ul>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link header__nav-link--active" href="gallery.html">Gallery</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="contacts.html">Contact</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+            <li class="breadcrumbs__item"><span>Gallery</span></li>
+        </ol>
+    </nav>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+        <h1 class="main__title" id="gallery-title">Gallery</h1>
+
+        <div class="gallery__controls">
+            <label class="gallery__control">
+                Image fit
+                <select class="gallery__fit">
+                    <option value="crop">Fill the square (crop)</option>
+                    <option value="fit">Show whole image</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="gallery__error" hidden></p>
+        <ul class="gallery__list"></ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Artist Portfolio</p>
+</footer>
+
+<script type="module" src="js/gallery.js"></script>
+</body>
+</html>

@@ -317,3 +317,83 @@ body {
     font-weight: bold;
   }
 }
+
+// Gallery page (300 x 300 tiles)
+.gallery {
+  margin-top: 24px;
+
+  &__controls {
+    margin: 16px 0;
+  }
+
+  &__control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 320px;
+    font-weight: bold;
+  }
+
+  &__fit {
+    width: 100%;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  &__error {
+    padding: 12px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 4px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(0, 300px));
+    justify-content: center;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #dddddd;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 0.9rem;
+  }
+
+  // Modifier: show the whole image inside the square, without cropping
+  &--fit {
+    .gallery__image {
+      object-fit: contain;
+      background-color: #222222;
+    }
+  }
+}
