@@ -1,4 +1,5 @@
 ﻿import { fetchJson } from "./api.js";
+import { showError } from "./ui.js";
 
 const DATA_URL = "data/artworks.json";
 const PAGE_SIZE = 10;
@@ -128,8 +129,7 @@ async function init() {
     try {
         state.artworks = await fetchJson(DATA_URL);
     } catch (error) {
-        elements.errorBox.textContent = "Could not load artworks. Please try again later.";
-        elements.errorBox.hidden = false;
+        showError(elements.errorBox, "Could not load artworks. Please try again later.");
         return;
     }
 

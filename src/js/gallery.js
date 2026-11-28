@@ -1,4 +1,5 @@
 ﻿import { fetchJson } from "./api.js";
+import { showError } from "./ui.js";
 
 const DATA_URL = "data/artworks.json";
 
@@ -34,8 +35,7 @@ async function init() {
             list.appendChild(createGalleryItem(artwork));
         });
     } catch (error) {
-        errorBox.textContent = "Could not load gallery images. Please try again later.";
-        errorBox.hidden = false;
+        showError(errorBox, "Could not load gallery images. Please try again later.");
         return;
     }
 
