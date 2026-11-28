@@ -128,7 +128,7 @@ async function init() {
 
     try {
         state.artworks = await fetchJson(DATA_URL);
-    } catch (error) {
+    } catch {
         showError(elements.errorBox, "Could not load artworks. Please try again later.");
         return;
     }

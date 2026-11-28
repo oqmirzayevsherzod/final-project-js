@@ -34,7 +34,7 @@ async function init() {
         artworks.forEach((artwork) => {
             list.appendChild(createGalleryItem(artwork));
         });
-    } catch (error) {
+    } catch {
         showError(errorBox, "Could not load gallery images. Please try again later.");
         return;
     }
