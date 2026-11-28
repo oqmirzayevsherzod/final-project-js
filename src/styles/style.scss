@@ -1,0 +1,85 @@
+﻿// Variables
+$primary-color: #222222;
+$accent-color: #c0392b;
+$text-color: #333333;
+$background-color: #f5f5f5;
+$font-stack: Arial, Helvetica, sans-serif;
+
+// Mixin
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+// Placeholder for reuse with @extend
+%card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+// Base styles
+body {
+  margin: 0;
+  font-family: $font-stack;
+  color: $text-color;
+  background-color: $background-color;
+}
+
+// Block: header
+.header {
+  background-color: $primary-color;
+  color: #ffffff;
+
+  // Element: navigation list
+  &__nav-list {
+    @include flex-center;
+    list-style: none;
+    margin: 0;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  // Element: navigation link
+  &__nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+
+    // Modifier: active link
+    &--active {
+      color: $accent-color;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Block: main content
+.main {
+  padding: 24px;
+
+  // Element: content card
+  &__card {
+    @extend %card;
+  }
+
+  // Element: page title
+  &__title {
+    margin-top: 0;
+    color: $primary-color;
+  }
+}
+
+// Block: footer
+.footer {
+  @include flex-center;
+  background-color: $primary-color;
+  color: #ffffff;
+  padding: 16px;
+  margin-top: 24px;
+}
