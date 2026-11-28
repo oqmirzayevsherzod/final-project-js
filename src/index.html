@@ -51,6 +51,32 @@
     <section class="works" aria-labelledby="works-title">
         <h2 class="works__title" id="works-title">Works</h2>
         <p class="works__error" hidden></p>
+
+        <div class="works__controls">
+            <label class="works__control">
+                Search
+                <input class="works__search" type="search" placeholder="Search by title">
+            </label>
+
+            <label class="works__control">
+                Medium
+                <select class="works__medium-filter">
+                    <option value="all">All mediums</option>
+                </select>
+            </label>
+
+            <label class="works__control">
+                Sort by
+                <select class="works__sort">
+                    <option value="default">Default</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>
+                    <option value="title-asc">Title: A to Z</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="works__count"></p>
         <ul class="works__list"></ul>
     </section>
 </main>

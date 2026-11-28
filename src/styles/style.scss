@@ -250,3 +250,37 @@ body {
     color: $accent-color;
   }
 }
+
+// Works controls (search, filter, sort)
+.works {
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  &__control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 200px;
+    min-width: 0;
+    font-weight: bold;
+  }
+
+  &__search,
+  &__medium-filter,
+  &__sort {
+    width: 100%;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  &__count {
+    color: #666666;
+  }
+}
