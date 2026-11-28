@@ -3,7 +3,7 @@
     "postinstall": "cd ./test && npm i || true",
     "test": "vitest run && cd ./test && npm run test",
     "build": "echo \"Dummy build script for Autocode\"",
-    "compile": "sass src/styles:src/dist --no-source-map",
+    "compile": "sass src/styles:src/dist --no-source-map && sass src/styles/style.scss src/dist/style.min.css --style=compressed --no-source-map",
     "lint": "eslint src/js && stylelint \"src/styles/**/*.scss\""
   },
   "devDependencies": {
