@@ -1,0 +1,19 @@
+﻿// Mobile-only styles (screens up to 768px wide)
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+.header__nav-list {
+  @include mobile {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.main {
+  @include mobile {
+    padding: 12px;
+  }
+}

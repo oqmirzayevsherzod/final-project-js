@@ -1,1 +1,12 @@
+@media (max-width: 768px) {
+  .header__nav-list {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
 
+@media (max-width: 768px) {
+  .main {
+    padding: 12px;
+  }
+}
