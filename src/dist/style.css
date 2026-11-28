@@ -1,4 +1,4 @@
-.main__card {
+.works__item, .main__card {
   background-color: #ffffff;
   padding: 20px;
   border-radius: 4px;
@@ -171,4 +171,40 @@ body {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.works {
+  margin-top: 24px;
+}
+.works__title {
+  color: #222222;
+}
+.works__error {
+  padding: 12px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+}
+.works__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.works__image {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.works__name {
+  margin: 12px 0 4px;
+  color: #222222;
+}
+.works__price {
+  font-weight: bold;
+  color: #c0392b;
 }

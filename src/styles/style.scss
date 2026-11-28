@@ -203,3 +203,50 @@ body {
     }
   }
 }
+
+// Works list (artwork cards)
+.works {
+  margin-top: 24px;
+
+  &__title {
+    color: $primary-color;
+  }
+
+  &__error {
+    padding: 12px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 4px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    @extend %card;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  &__name {
+    margin: 12px 0 4px;
+    color: $primary-color;
+  }
+
+  &__price {
+    font-weight: bold;
+    color: $accent-color;
+  }
+}

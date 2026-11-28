@@ -1,0 +1,14 @@
+﻿[
+  { "id": 1, "title": "Blue Horizon", "medium": "Oil on canvas", "price": 450, "image": "https://picsum.photos/seed/art1/600/400" },
+  { "id": 2, "title": "City Lights", "medium": "Acrylic on canvas", "price": 320, "image": "https://picsum.photos/seed/art2/600/600" },
+  { "id": 3, "title": "Silent Garden", "medium": "Watercolor", "price": 180, "image": "https://picsum.photos/seed/art3/500/700" },
+  { "id": 4, "title": "Morning Mist", "medium": "Oil on canvas", "price": 520, "image": "https://picsum.photos/seed/art4/600/400" },
+  { "id": 5, "title": "Old Streets", "medium": "Pencil drawing", "price": 90, "image": "https://picsum.photos/seed/art5/400/600" },
+  { "id": 6, "title": "Golden Field", "medium": "Oil on canvas", "price": 610, "image": "https://picsum.photos/seed/art6/800/500" },
+  { "id": 7, "title": "Red Door", "medium": "Acrylic on canvas", "price": 275, "image": "https://picsum.photos/seed/art7/600/600" },
+  { "id": 8, "title": "Quiet Harbor", "medium": "Watercolor", "price": 210, "image": "https://picsum.photos/seed/art8/600/400" },
+  { "id": 9, "title": "Evening Walk", "medium": "Charcoal", "price": 140, "image": "https://picsum.photos/seed/art9/500/700" },
+  { "id": 10, "title": "Stone Bridge", "medium": "Oil on canvas", "price": 480, "image": "https://picsum.photos/seed/art10/700/500" },
+  { "id": 11, "title": "Wild Poppies", "medium": "Acrylic on canvas", "price": 360, "image": "https://picsum.photos/seed/art11/600/400" },
+  { "id": 12, "title": "Winter Light", "medium": "Pastel", "price": 250, "image": "https://picsum.photos/seed/art12/400/600" }
+]

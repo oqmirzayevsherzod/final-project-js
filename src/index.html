@@ -12,14 +12,14 @@
     <nav>
         <ul class="header__nav-list">
             <li class="header__nav-item">
-                <a class="header__nav-link header__nav-link--active" href="#">Home</a>
+                <a class="header__nav-link header__nav-link--active" href="index.html">Home</a>
             </li>
             <li class="header__nav-item header__nav-item--has-submenu">
-                <a class="header__nav-link" href="#">Works</a>
+                <a class="header__nav-link" href="index.html">Works</a>
                 <ul class="header__submenu">
-                    <li><a class="header__submenu-link" href="#">Paintings</a></li>
-                    <li><a class="header__submenu-link" href="#">Photography</a></li>
-                    <li><a class="header__submenu-link" href="#">Design</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Paintings</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Photography</a></li>
+                    <li><a class="header__submenu-link" href="index.html">Design</a></li>
                 </ul>
             </li>
             <li class="header__nav-item">
@@ -38,7 +38,7 @@
 <main class="main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol class="breadcrumbs__list">
-            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="#">Home</a></li>
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
             <li class="breadcrumbs__item"><span>Works</span></li>
         </ol>
     </nav>
@@ -47,10 +47,18 @@
         <h1 class="main__title">My Portfolio</h1>
         <p>This is where information about my work will be shown.</p>
     </article>
+
+    <section class="works" aria-labelledby="works-title">
+        <h2 class="works__title" id="works-title">Works</h2>
+        <p class="works__error" hidden></p>
+        <ul class="works__list"></ul>
+    </section>
 </main>
 
 <footer class="footer">
     <p>&copy; 2026 Artist Portfolio</p>
 </footer>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
