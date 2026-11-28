@@ -4,7 +4,7 @@ import { showError } from "./ui.js";
 const DATA_URL = "data/artworks.json";
 
 // Creates one gallery tile: an image with a caption on top
-function createGalleryItem(artwork) {
+export function createGalleryItem(artwork) {
     const item = document.createElement("figure");
     item.className = "gallery__item";
 
@@ -23,7 +23,7 @@ function createGalleryItem(artwork) {
 }
 
 // Loads the artworks, shows them as tiles, and connects the fit option
-async function init() {
+export async function init() {
     const section = document.querySelector(".gallery");
     const list = document.querySelector(".gallery__list");
     const fitSelect = document.querySelector(".gallery__fit");
@@ -45,4 +45,7 @@ async function init() {
     });
 }
 
-init();
+// Start the page only when its elements exist (tests import this file without a page)
+if (document.querySelector(".gallery__list")) {
+    init();
+}

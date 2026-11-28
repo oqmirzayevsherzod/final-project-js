@@ -11,7 +11,7 @@ const DATA_URL = "data/artworks.json";
 const PAGE_SIZE = 10;
 
 // The app state: all data plus the current filter, sort and page settings
-const state = {
+export const state = {
     artworks: [],
     searchText: "",
     medium: "all",
@@ -20,7 +20,7 @@ const state = {
 };
 
 // Creates one card element for one artwork
-function createArtworkCard(artwork) {
+export function createArtworkCard(artwork) {
     const item = document.createElement("li");
     item.className = "works__item";
 
@@ -46,7 +46,7 @@ function createArtworkCard(artwork) {
 }
 
 // Shows the given artworks inside the list
-function renderArtworks(artworks, list) {
+export function renderArtworks(artworks, list) {
     list.innerHTML = "";
     artworks.forEach((artwork) => {
         list.appendChild(createArtworkCard(artwork));
@@ -54,7 +54,7 @@ function renderArtworks(artworks, list) {
 }
 
 // Adds one option per unique medium to the filter dropdown
-function populateMediumFilter(artworks, select) {
+export function populateMediumFilter(artworks, select) {
     const mediums = [...new Set(artworks.map((artwork) => artwork.medium))].sort();
 
     mediums.forEach((medium) => {
@@ -66,14 +66,14 @@ function populateMediumFilter(artworks, select) {
 }
 
 // Updates the page label and enables or disables the buttons
-function updatePagination(elements, totalPages) {
+export function updatePagination(elements, totalPages) {
     elements.pageInfo.textContent = `Page ${state.currentPage} of ${totalPages}`;
     elements.prevButton.disabled = state.currentPage <= 1;
     elements.nextButton.disabled = state.currentPage >= totalPages;
 }
 
 // Recalculates the visible list and updates the whole page
-function refresh(elements) {
+export function refresh(elements) {
     const filtered = filterArtworks(state.artworks, state.searchText, state.medium);
     const visible = sortArtworks(filtered, state.sortBy);
     const totalPages = getPageCount(visible.length, PAGE_SIZE);
@@ -93,7 +93,7 @@ function refresh(elements) {
 }
 
 // Connects the controls to the state and loads the data
-async function init() {
+export async function init() {
     const elements = {
         list: document.querySelector(".works__list"),
         errorBox: document.querySelector(".works__error"),
@@ -147,4 +147,7 @@ async function init() {
     refresh(elements);
 }
 
-init();
+// Start the page only when its elements exist (tests import this file without a page)
+if (document.querySelector(".works__list")) {
+    init();
+}
