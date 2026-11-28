@@ -2,6 +2,10 @@
   "scripts": {
     "postinstall": "cd ./test && npm i || true",
     "test": "cd ./test && npm run test",
-    "build": "echo \"Dummy build script for Autocode\""
+    "build": "echo \"Dummy build script for Autocode\"",
+    "compile": "sass src/styles:src/dist --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
   }
 }
