@@ -1,5 +1,7 @@
 ﻿import { fetchJson } from "./api.js";
-import { showError } from "./ui.js";
+import { hideError, showError } from "./ui.js";
+import { addToCart } from "./cart.js";
+import { loadCart, saveCart } from "./cart-storage.js";
 import {
     filterArtworks,
     sortArtworks,
@@ -41,7 +43,25 @@ export function createArtworkCard(artwork) {
     price.className = "works__price";
     price.textContent = `$${artwork.price}`;
 
-    item.append(image, title, medium, price);
+    const buyButton = document.createElement("button");
+    buyButton.className = "works__buy-button";
+    buyButton.type = "button";
+    buyButton.textContent = "Buy";
+    buyButton.addEventListener("click", () => {
+        const errorBox = document.querySelector(".works__error");
+        const updatedCart = addToCart(loadCart(), artwork);
+
+        if (!saveCart(updatedCart)) {
+            showError(errorBox, "Could not save your cart. Please try again.");
+            return;
+        }
+
+        hideError(errorBox);
+        window.dispatchEvent(new Event("cart:updated"));
+        buyButton.textContent = "Added to cart";
+    });
+
+    item.append(image, title, medium, price, buyButton);
     return item;
 }
 

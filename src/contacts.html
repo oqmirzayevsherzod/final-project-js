@@ -28,6 +28,12 @@
             <li class="header__nav-item">
                 <a class="header__nav-link header__nav-link--active" href="contacts.html">Contact</a>
             </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="cart.html" data-cart-count>Cart (0)</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="booking.html">Booking</a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -42,9 +48,12 @@
 
     <article class="main__card contacts">
         <h1 class="main__title">Contact Me</h1>
-        <p class="contacts__info">Email: artist@example.com</p>
-        <p class="contacts__info">Phone: +998 90 123 45 67</p>
-        <p class="contacts__info">Studio: Tashkent, Uzbekistan</p>
+        <p class="contacts__error" role="alert" hidden></p>
+        <div class="contacts__details" data-artist-details hidden>
+            <p class="contacts__info" data-artist-field="email"></p>
+            <p class="contacts__info" data-artist-field="phone"></p>
+            <p class="contacts__info" data-artist-field="studio"></p>
+        </div>
 
         <div class="contacts__map">
             <iframe
@@ -59,5 +68,7 @@
 <footer class="footer">
     <p>&copy; 2026 Artist Portfolio</p>
 </footer>
+<script type="module" src="js/artist-page.js"></script>
+<script type="module" src="js/cart-header.js"></script>
 </body>
 </html>

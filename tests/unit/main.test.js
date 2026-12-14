@@ -90,6 +90,8 @@ describe("createArtworkCard", () => {
         expect(card.querySelector("img").src).toBe("https://example.com/1.jpg");
         expect(card.querySelector("h3").textContent).toBe("Artwork 1");
         expect(card.querySelector(".works__price").textContent).toBe("$100");
+        expect(card.querySelector(".works__buy-button").textContent).toBe("Buy");
+        expect(card.querySelector(".works__buy-button").type).toBe("button");
     });
 });
 

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - Artist Portfolio</title>
+    <link rel="stylesheet" href="dist/style.css">
+    <link rel="stylesheet" href="dist/mobile.css">
+</head>
+<body>
+<header class="header">
+    <nav>
+        <ul class="header__nav-list">
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="index.html">Home</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="contacts.html">Contact</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="cart.html" data-cart-count>Cart (0)</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link header__nav-link--active" href="booking.html">Booking</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+            <li class="breadcrumbs__item"><span>Booking</span></li>
+        </ol>
+    </nav>
+
+    <section class="booking" aria-labelledby="booking-title">
+        <h1 class="main__title" id="booking-title">Book an Appointment</h1>
+        <p class="booking__error" role="alert" hidden></p>
+        <p class="booking__confirmation" role="status" hidden></p>
+
+        <form class="booking__form" novalidate>
+            <h2 class="booking__subtitle">Available appointment times</h2>
+            <div class="booking__slots"></div>
+            <p class="booking__field-error" id="booking-slot-error" role="alert" hidden></p>
+
+            <div class="booking__field">
+                <label class="booking__label" for="booking-name">Name</label>
+                <input
+                    class="booking__input"
+                    id="booking-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    aria-describedby="booking-name-error">
+                <p class="booking__field-error" id="booking-name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="booking__field">
+                <label class="booking__label" for="booking-email">Email</label>
+                <input
+                    class="booking__input"
+                    id="booking-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="booking-email-error">
+                <p class="booking__field-error" id="booking-email-error" role="alert" hidden></p>
+            </div>
+
+            <div class="booking__field">
+                <label class="booking__label" for="booking-phone">Phone</label>
+                <input
+                    class="booking__input"
+                    id="booking-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    inputmode="tel"
+                    aria-describedby="booking-phone-error">
+                <p class="booking__field-error" id="booking-phone-error" role="alert" hidden></p>
+            </div>
+
+            <div class="booking__field">
+                <label class="booking__label" for="booking-purpose">Purpose</label>
+                <select
+                    class="booking__select"
+                    id="booking-purpose"
+                    name="purpose"
+                    required
+                    aria-describedby="booking-purpose-error">
+                    <option value="">Choose a purpose</option>
+                    <option value="private-meeting">Private meeting</option>
+                    <option value="photo-shoot">Photo shoot</option>
+                </select>
+                <p class="booking__field-error" id="booking-purpose-error" role="alert" hidden></p>
+            </div>
+
+            <button class="booking__submit" type="submit">Book this time</button>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Artist Portfolio</p>
+</footer>
+
+<script type="module" src="js/booking-page.js"></script>
+<script type="module" src="js/cart-header.js"></script>
+</body>
+</html>

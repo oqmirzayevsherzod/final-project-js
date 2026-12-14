@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Artist Portfolio</title>
+    <link rel="stylesheet" href="dist/style.css">
+    <link rel="stylesheet" href="dist/mobile.css">
+</head>
+<body>
+<header class="header">
+    <nav>
+        <ul class="header__nav-list">
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="index.html">Home</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="contacts.html">Contact</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link header__nav-link--active" href="cart.html" data-cart-count>Cart (0)</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="booking.html">Booking</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+            <li class="breadcrumbs__item"><span>Cart</span></li>
+        </ol>
+    </nav>
+
+    <section class="cart" aria-labelledby="cart-title">
+        <h1 class="main__title" id="cart-title">Your Cart</h1>
+        <p class="cart__error" role="alert" hidden></p>
+        <p class="cart__confirmation" role="status" hidden></p>
+        <p class="cart__empty">Your cart is empty.</p>
+        <ul class="cart__list"></ul>
+        <p class="cart__total">Total: $0</p>
+        <button class="cart__checkout" type="button" disabled>Checkout</button>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Artist Portfolio</p>
+</footer>
+
+<script type="module" src="js/cart-page.js"></script>
+<script type="module" src="js/cart-header.js"></script>
+</body>
+</html>

@@ -28,6 +28,12 @@
             <li class="header__nav-item">
                 <a class="header__nav-link" href="contacts.html">Contact</a>
             </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="cart.html" data-cart-count>Cart (0)</a>
+            </li>
+            <li class="header__nav-item">
+                <a class="header__nav-link" href="booking.html">Booking</a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -56,9 +62,20 @@
     </nav>
 
     <article class="main__card">
-        <h1 class="main__title">My Portfolio</h1>
-        <p>This is where information about my work will be shown.</p>
+        <h1 class="main__title">Welcome to My Portfolio</h1>
+        <p>Browse my works, visit the gallery, or contact me to discuss a project.</p>
     </article>
+
+    <section class="artist" aria-labelledby="artist-title">
+        <h2 class="artist__title" id="artist-title">About the artist</h2>
+        <p class="artist__error" role="alert" hidden></p>
+        <div class="artist__details" data-artist-details hidden>
+            <h3 class="artist__name" data-artist-field="name"></h3>
+            <p class="artist__role" data-artist-field="role"></p>
+            <p class="artist__biography" data-artist-field="biography"></p>
+            <p class="artist__studio" data-artist-field="studio"></p>
+        </div>
+    </section>
 
     <section class="works" aria-labelledby="works-title">
         <h2 class="works__title" id="works-title">Works</h2>
@@ -104,5 +121,7 @@
 </footer>
 
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/artist-page.js"></script>
+<script type="module" src="js/cart-header.js"></script>
 </body>
 </html>
